@@ -1,12 +1,23 @@
 <!--
 ================================================================================
   App:          LaGuardia Navigate Caseload Generator Lite
-  Version:      3.1
+  Version:      3.2
   Released:     December 7, 2026
   Developed by: Josh Goldblatt using Claude
 ================================================================================
   CHANGELOG (most recent first)
 --------------------------------------------------------------------------------
+  v3.2  2026-12-07
+    - Sentence case for headings, tabs, buttons, card and table labels, to
+      match Advising Metrics 9.0 and the other mono apps (e.g. "Required
+      file", "Process files", "Assigned staff", "Category manager", "Total
+      students", "Select all"; category group names such as "New student
+      cohorts"). No logic change: none of these strings is compared in
+      code. Left as they were: Navigate column names quoted in the UI
+      (Student ID, Assigned Staff, Category, Admit Type, Major with
+      subplan), export column names in "Exported as", every exported CSV
+      header and value, and the all-caps TOTAL / GRAND TOTAL rows (same as
+      Advising Metrics 9.0).
   v3.1  2026-12-07
     - DESIGN: moved from the LaGuardia standard design (warm paper, Fraunces,
       earthy red) to the LaGuardia Standard Design, Mono, matching the
@@ -185,7 +196,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Navigate Caseload Generator Lite v3.1</title>
+    <title>Navigate Caseload Generator Lite v3.2</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js">
 </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -351,7 +362,7 @@ th{font-weight:600;color:var(--muted)}
                     <p class="subtitle">Upload any Navigate export, pick the relationship types and categories you want as columns, and download an analysis-ready file.</p>
                 </div>
                 <div class="meta-box">
-                    <b>Version:</b><span>3.1</span>
+                    <b>Version:</b><span>3.2</span>
                     <b>Released:</b><span>December 7, 2026</span>
                     <b>Developed by:</b><span>Josh Goldblatt using Claude</span>
                 </div>
@@ -365,6 +376,16 @@ th{font-weight:600;color:var(--muted)}
                 <span id="changelogArrow" style="font-size:12px; transition:transform 0.25s ease;">▼</span>
             </button>
             <div id="changelogBody" class="clog-body">
+
+                <div style="margin-top:16px; padding-bottom:14px; border-bottom:1px solid var(--line);">
+                    <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:6px;">
+                        <span style="font-family:var(--font-mono); font-weight:500; font-size:13px; color:var(--ink);">v3.2</span>
+                        <span style="font-size:12px; color:var(--faint);">December 7, 2026</span>
+                    </div>
+                    <ul style="margin:4px 0 0 0; padding-left:20px;">
+                        <li style="font-size:13px; color:var(--muted); line-height:1.6;"><strong>Sentence case:</strong> headings, tabs, buttons and labels now use sentence case to match the other apps. Navigate column names and the exported CSV are unchanged.</li>
+                    </ul>
+                </div>
 
                 <div style="margin-top:16px; padding-bottom:14px; border-bottom:1px solid var(--line);">
                     <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:6px;">
@@ -466,10 +487,10 @@ th{font-weight:600;color:var(--muted)}
         <div class="upload-section required">
             <div class="section-header">
                 <span class="upload-icon"></span>
-                <h2>Required File</h2>
+                <h2>Required file</h2>
             </div>
             <div class="file-input-wrapper">
-                <label for="mainFile">Main CSV File (Any Navigate Export): <span class="badge muted" style="margin-left:6px;vertical-align:middle">Required</span></label>
+                <label for="mainFile">Main CSV file (any Navigate export): <span class="badge muted" style="margin-left:6px;vertical-align:middle">Required</span></label>
                 <div class="help-text">
                     <strong>Must contain:</strong> Student ID, Assigned Staff, Category columns<br>
                     <strong>Format:</strong> CSV file exported from your enrollment system
@@ -482,7 +503,7 @@ th{font-weight:600;color:var(--muted)}
         <!-- v2.0: semester picker removed -->
 
         <div style="text-align: center; margin: 30px 0;">
-            <button id="processBtn" class="btn-lg" disabled>Process Files</button>
+            <button id="processBtn" class="btn-lg" disabled>Process files</button>
         </div>
         
         <div class="status" id="status"></div>
@@ -772,8 +793,8 @@ function toAdvisingOfficeFromRole(roleLabel) {
         function generateMedianCaseloadTables(officeDetailedStats, advisorAssignmentsFlat, studentAdvisorOfficeMap) {
             if (!officeDetailedStats) return '';
             
-            let html = '<h4 style="color:var(--ink); margin: 24px 0 10px;">Median Caseload by Advising Office</h4>';
-            html += '<div style="font-size:12px; color:var(--muted); margin-bottom:10px;">This table shows the median number of students per advisor in each advising office. <strong>Use the checkboxes in the Advisor Assignments table to include/exclude advisors from these calculations.</strong></div>';
+            let html = '<h4 style="color:var(--ink); margin: 24px 0 10px;">Median caseload by advising office</h4>';
+            html += '<div style="font-size:12px; color:var(--muted); margin-bottom:10px;">This table shows the median number of students per advisor in each advising office. <strong>Use the checkboxes in the Advisor assignments table to include/exclude advisors from these calculations.</strong></div>';
             
             const officeStats = {};
             const otherOffices = new Set([]);
@@ -878,12 +899,12 @@ function toAdvisingOfficeFromRole(roleLabel) {
             // Main offices table
             if (mainOffices.length > 0) {
                 const medianHeaders = [
-                    { title: 'Advising Office', align: 'left' },
-                    { title: 'Selected Advisors', align: 'right' },
-                    { title: 'Exclusive Students', align: 'right' },
-                    { title: 'Shared Students', align: 'right' },
-                    { title: 'Total Students', align: 'right' },
-                    { title: 'Median Caseload', align: 'right' }
+                    { title: 'Advising office', align: 'left' },
+                    { title: 'Selected advisors', align: 'right' },
+                    { title: 'Exclusive students', align: 'right' },
+                    { title: 'Shared students', align: 'right' },
+                    { title: 'Total students', align: 'right' },
+                    { title: 'Median caseload', align: 'right' }
                 ];
                 
                 let totalAdvisors = 0, totalExclusive = 0, totalShared = 0, totalStudents = 0;
@@ -935,16 +956,16 @@ function toAdvisingOfficeFromRole(roleLabel) {
             
             // Other offices table
             if (otherOfficesList.length > 0) {
-                html += '<h4 style="color:var(--ink); margin: 24px 0 10px;">Median Caseload by Advising Office (other)</h4>';
+                html += '<h4 style="color:var(--ink); margin: 24px 0 10px;">Median caseload by advising office (other)</h4>';
                 html += '<div style="font-size:12px; color:var(--muted); margin-bottom:10px;">Specialized programs.</div>';
                 
                 const otherHeaders = [
-                    { title: 'Advising Office', align: 'left' },
-                    { title: 'Selected Advisors', align: 'right' },
-                    { title: 'Exclusive Students', align: 'right' },
-                    { title: 'Shared Students', align: 'right' },
-                    { title: 'Total Students', align: 'right' },
-                    { title: 'Median Caseload', align: 'right' }
+                    { title: 'Advising office', align: 'left' },
+                    { title: 'Selected advisors', align: 'right' },
+                    { title: 'Exclusive students', align: 'right' },
+                    { title: 'Shared students', align: 'right' },
+                    { title: 'Total students', align: 'right' },
+                    { title: 'Median caseload', align: 'right' }
                 ];
                 
                 let otherTotalAdvisors = 0, otherTotalExclusive = 0, otherTotalShared = 0, otherTotalStudents = 0;
@@ -2639,11 +2660,11 @@ analytics.advising = {
                     <div style="margin-bottom: 20px;">
                         <nav class="tabs">
                             <button id="advisingTab" class="tab-button active" onclick="showTab('advising')">Overview</button>
-                            <button id="staffTab" class="tab-button" onclick="showTab('staff')">Assigned Staff</button>
-                            ${appState.data.faculty ? '<button id="facultyTab" class="tab-button" onclick="showTab(\'faculty\')">Faculty Mentors</button>' : ''}
-                            ${appState.data.peer ? '<button id="peerTab" class="tab-button" onclick="showTab(\'peer\')">Peer Advisors</button>' : ''}
-                            ${appState.data.ir ? '<button id="studentTypeTab" class="tab-button" onclick="showTab(\'studentType\')">Admit Type</button>' : ''}
-                            <button id="categoryTab" class="tab-button" onclick="showTab('category')">Category Manager</button>
+                            <button id="staffTab" class="tab-button" onclick="showTab('staff')">Assigned staff</button>
+                            ${appState.data.faculty ? '<button id="facultyTab" class="tab-button" onclick="showTab(\'faculty\')">Faculty mentors</button>' : ''}
+                            ${appState.data.peer ? '<button id="peerTab" class="tab-button" onclick="showTab(\'peer\')">Peer advisors</button>' : ''}
+                            ${appState.data.ir ? '<button id="studentTypeTab" class="tab-button" onclick="showTab(\'studentType\')">Admit type</button>' : ''}
+                            <button id="categoryTab" class="tab-button" onclick="showTab('category')">Category manager</button>
                         </nav>
                         
                         <div id="advisingContent" class="tab-content">
@@ -2733,27 +2754,27 @@ function generateAdvisingDashboard(analytics, totalRecords) {
     html += `
     <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
       <div style="flex:1 1 220px; background:var(--paper); border:1px solid var(--line-strong); padding:14px 16px;">
-        <div style="font-size:12.5px; color:var(--muted);">Total Students</div>
+        <div style="font-size:12.5px; color:var(--muted);">Total students</div>
         <div style="font-size:28px; font-weight:600; line-height:1.15; color:var(--ink); font-variant-numeric:tabular-nums;">${totalRecords}</div>
       </div>
       <div style="flex:1 1 220px; background:var(--paper); border:1px solid var(--line-strong); padding:14px 16px;">
-        <div style="font-size:12.5px; color:var(--muted);">Single Office</div>
+        <div style="font-size:12.5px; color:var(--muted);">Single office</div>
         <div style="font-size:28px; font-weight:600; line-height:1.15; color:var(--ink); font-variant-numeric:tabular-nums;">${singleOfficeTotal}</div>
         <div style="font-size:12.5px; color:var(--muted);">${((singleOfficeTotal/totalRecords)*100).toFixed(1)}%</div>
         ${analytics.singleOfficeBreakdown ? `
         <div style="font-size:12px; color:var(--muted); margin-top:6px; border-top:1px solid var(--line); padding-top:4px;">
-          Single Advisor: ${analytics.singleOfficeBreakdown.singleAdvisor}<br>
-          Multiple Advisors: ${analytics.singleOfficeBreakdown.multipleAdvisors}<br>
-          No Professional Advisor: ${analytics.singleOfficeBreakdown.noAdvisor || 0}
+          Single advisor: ${analytics.singleOfficeBreakdown.singleAdvisor}<br>
+          Multiple advisors: ${analytics.singleOfficeBreakdown.multipleAdvisors}<br>
+          No professional advisor: ${analytics.singleOfficeBreakdown.noAdvisor || 0}
         </div>` : ''}
       </div>
       <div style="flex:1 1 220px; background:var(--paper); border:1px solid var(--line-strong); padding:14px 16px;">
-        <div style="font-size:12.5px; color:var(--muted);">Multiple Offices</div>
+        <div style="font-size:12.5px; color:var(--muted);">Multiple offices</div>
         <div style="font-size:28px; font-weight:600; line-height:1.15; color:var(--ink); font-variant-numeric:tabular-nums;">${multipleOfficeTotal}</div>
         <div style="font-size:12.5px; color:var(--muted);">${((multipleOfficeTotal/totalRecords)*100).toFixed(1)}%</div>
       </div>
       <div style="flex:1 1 220px; background:var(--paper); border:1px solid var(--line-strong); padding:14px 16px;">
-        <div style="font-size:12.5px; color:var(--muted);">No Office</div>
+        <div style="font-size:12.5px; color:var(--muted);">No office</div>
         <div style="font-size:28px; font-weight:600; line-height:1.15; color:var(--ink); font-variant-numeric:tabular-nums;">${noOfficeCount}</div>
         <div style="font-size:12.5px; color:var(--muted);">${((noOfficeCount/totalRecords)*100).toFixed(1)}%</div>
       </div>
@@ -2761,32 +2782,32 @@ function generateAdvisingDashboard(analytics, totalRecords) {
 
     // Data Quality Report for Advisors
     if (dataQuality) {
-        html += '<h5 style="color: var(--ink); margin-bottom: 15px;">Advisor Data Quality Report</h5>';
+        html += '<h5 style="color: var(--ink); margin-bottom: 15px;">Advisor data quality report</h5>';
         
         const hasIssues = dataQuality.advisorsInCaseloadNotInFile.length > 0 || dataQuality.advisorsInFileNotInCaseload.length > 0;
         
         if (hasIssues) {
             html += '<div style="margin-bottom: 20px; padding: 15px; background-color: var(--warn-soft); border: 1px solid var(--warn);">';
-            html += '<p style="margin: 0 0 10px 0; font-weight: 600; color: var(--warn);">Advisor Data Mismatches Found:</p>';
+            html += '<p style="margin: 0 0 10px 0; font-weight: 600; color: var(--warn);">Advisor data mismatches found:</p>';
             
             // Always render this check, pass or fail. Previously it was hidden entirely
             // when the count was zero, so a clean result was indistinguishable from the
             // check not having run - there was no way to tell "all matched" apart from
             // "nothing was checked".
             if (dataQuality.advisorsInCaseloadNotInFile.length > 0) {
-                html += `<p style="margin: 5px 0; color: var(--danger);"><strong>Primary Advisors in Caseload but NOT in Advisor Staff File (${dataQuality.advisorsInCaseloadNotInFile.length}):</strong></p>`;
+                html += `<p style="margin: 5px 0; color: var(--danger);"><strong>Primary advisors in caseload but NOT in advisor staff file (${dataQuality.advisorsInCaseloadNotInFile.length}):</strong></p>`;
                 html += '<ul style="margin: 5px 0 15px 20px; color: var(--danger);">';
                 dataQuality.advisorsInCaseloadNotInFile.forEach(advisor => { html += `<li>${advisor}</li>`; });
                 html += '</ul>';
             } else {
                 html += '<div style="margin: 5px 0 15px 0; padding: 10px 12px; background-color: var(--ok-soft); border: 1px solid var(--ok);">';
-                html += `<p style="margin: 0; color: var(--ok);"><strong>Primary Advisors in Caseload but NOT in Advisor Staff File: none</strong></p>`;
+                html += `<p style="margin: 0; color: var(--ok);"><strong>Primary advisors in caseload but NOT in advisor staff file: none</strong></p>`;
                 html += `<p style="margin: 4px 0 0 0; font-size: 12px; color: var(--ok);"><em>All ${dataQuality.totalAdvisorsInCaseload} primary advisors in the caseload file were found in the advisor staff file.</em></p>`;
                 html += '</div>';
             }
             
             if (dataQuality.advisorsInFileNotInCaseload.length > 0) {
-                html += `<p style="margin: 5px 0 8px 0; color: var(--key);"><strong>Advisors in Staff File but NOT in Caseload (${dataQuality.advisorsInFileNotInCaseload.length}):</strong></p>`;
+                html += `<p style="margin: 5px 0 8px 0; color: var(--key);"><strong>Advisors in staff file but NOT in caseload (${dataQuality.advisorsInFileNotInCaseload.length}):</strong></p>`;
                 // Nine columns is wider than the panel, so allow horizontal scrolling
                 // rather than letting the cells compress.
                 const advCols = [
@@ -2833,17 +2854,17 @@ function generateAdvisingDashboard(analytics, totalRecords) {
     const studentsWithOffice = singleOfficeTotal + multipleOfficeTotal;
     
     if (studentsWithOffice > 0) {
-        html += '<h5 style="color:var(--ink);margin:20px 0 10px;">Students with Office Assignments</h5>';
+        html += '<h5 style="color:var(--ink);margin:20px 0 10px;">Students with office assignments</h5>';
         const headers = [
-            { title: 'Advising Office', align: 'left' },
-            { title: 'Student Count', align: 'right' },
+            { title: 'Advising office', align: 'left' },
+            { title: 'Student count', align: 'right' },
             { title: 'Percentage', align: 'right' }
         ];
         const rows = [];
 
         // Single Office section
         if (singleOfficesAlpha.length > 0) {
-            rows.push({ cells: [{ content: 'Single Office Assignments', style: 'background-color: var(--wash); font-weight: 600;', colspan: 3 }] });
+            rows.push({ cells: [{ content: 'Single office assignments', style: 'background-color: var(--wash); font-weight: 600;', colspan: 3 }] });
             
             // Add breakdown for single vs multiple advisors within single office
             if (analytics.singleOfficeBreakdown) {
@@ -2851,7 +2872,7 @@ function generateAdvisingDashboard(analytics, totalRecords) {
                     const pct = ((analytics.singleOfficeBreakdown.singleAdvisor / studentsWithOffice) * 100).toFixed(1);
                     rows.push({
                         cells: [
-                            { content: '├── Single Advisor', style: 'padding-left: 30px; font-style: italic; color: var(--muted);' },
+                            { content: '├── Single advisor', style: 'padding-left: 30px; font-style: italic; color: var(--muted);' },
                             { content: analytics.singleOfficeBreakdown.singleAdvisor, style: 'text-align: right; font-style: italic; color: var(--muted);' },
                             { content: `${pct}%`, style: 'text-align: right; font-style: italic; color: var(--muted);' }
                         ]
@@ -2863,7 +2884,7 @@ function generateAdvisingDashboard(analytics, totalRecords) {
                     const multiConnector = (analytics.singleOfficeBreakdown.noAdvisor > 0) ? '├──' : '└──';
                     rows.push({
                         cells: [
-                            { content: `${multiConnector} Multiple Advisors (same office)`, style: 'padding-left: 30px; font-style: italic; color: var(--muted);' },
+                            { content: `${multiConnector} Multiple advisors (same office)`, style: 'padding-left: 30px; font-style: italic; color: var(--muted);' },
                             { content: analytics.singleOfficeBreakdown.multipleAdvisors, style: 'text-align: right; font-style: italic; color: var(--muted);' },
                             { content: `${pct}%`, style: 'text-align: right; font-style: italic; color: var(--muted);' }
                         ]
@@ -2893,7 +2914,7 @@ function generateAdvisingDashboard(analytics, totalRecords) {
                     const pct = ((analytics.singleOfficeBreakdown.noAdvisor / studentsWithOffice) * 100).toFixed(1);
                     rows.push({
                         cells: [
-                            { content: '└── No Professional Advisor (Health Sciences only)', style: 'padding-left: 30px; font-style: italic; color: var(--muted);' },
+                            { content: '└── No professional advisor (Health Sciences only)', style: 'padding-left: 30px; font-style: italic; color: var(--muted);' },
                             { content: analytics.singleOfficeBreakdown.noAdvisor, style: 'text-align: right; font-style: italic; color: var(--muted);' },
                             { content: `${pct}%`, style: 'text-align: right; font-style: italic; color: var(--muted);' }
                         ]
@@ -2924,7 +2945,7 @@ function generateAdvisingDashboard(analytics, totalRecords) {
             rows.push({
                 style: 'background-color: var(--wash);',
                 cells: [
-                    { content: 'Subtotal — Single Office', style: 'font-weight: 600;' },
+                    { content: 'Subtotal — single office', style: 'font-weight: 600;' },
                     { content: singleOfficeTotal, style: 'text-align:right; font-weight: 600;' },
                     { content: `${singlePct}%`, style: 'text-align:right; font-weight: 600;' }
                 ]
@@ -2933,7 +2954,7 @@ function generateAdvisingDashboard(analytics, totalRecords) {
 
         // Multiple Office section
         if (multipleOfficesAlpha.length > 0) {
-            rows.push({ cells: [{ content: 'Multiple Office Assignments', style: 'background-color: var(--wash); font-weight: 600;', colspan: 3 }] });
+            rows.push({ cells: [{ content: 'Multiple office assignments', style: 'background-color: var(--wash); font-weight: 600;', colspan: 3 }] });
             multipleOfficesAlpha.forEach(([office, count]) => {
                 const percentage = ((count / studentsWithOffice) * 100).toFixed(1);
                 rows.push({
@@ -2949,7 +2970,7 @@ function generateAdvisingDashboard(analytics, totalRecords) {
             rows.push({
                 style: 'background-color: var(--wash);',
                 cells: [
-                    { content: 'Subtotal — Multiple Offices', style: 'font-weight: 600;' },
+                    { content: 'Subtotal — multiple offices', style: 'font-weight: 600;' },
                     { content: multipleOfficeTotal, style: 'text-align:right; font-weight: 600;' },
                     { content: `${multiplePct}%`, style: 'text-align:right; font-weight: 600;' }
                 ]
@@ -2960,7 +2981,7 @@ function generateAdvisingDashboard(analytics, totalRecords) {
             grandTotal: {
                 color: 'var(--ink)',
                 cells: [
-                    { content: 'GRAND TOTAL — With Office' },
+                    { content: 'GRAND TOTAL — with office' },
                     { content: studentsWithOffice, align: 'right' },
                     { content: '100.0%', align: 'right' }
                 ]
@@ -2973,15 +2994,15 @@ function generateAdvisingDashboard(analytics, totalRecords) {
 
     // === New: Advisor Assignments (Unified Table) ===
     if (advisorAssignmentsFlat) {
-        html += '<h4 style="color:var(--ink); margin: 24px 0 10px;">Advisor Assignments</h4>';
-        html += '<div style="font-size:12px; color:var(--muted); margin-bottom:10px;">Counts reflect the number of unique students assigned to each advisor. Each advisor appears in only one office based on their role. <strong>Uncheck advisors to exclude them from the Median Caseload calculations.</strong></div>';
+        html += '<h4 style="color:var(--ink); margin: 24px 0 10px;">Advisor assignments</h4>';
+        html += '<div style="font-size:12px; color:var(--muted); margin-bottom:10px;">Counts reflect the number of unique students assigned to each advisor. Each advisor appears in only one office based on their role. <strong>Uncheck advisors to exclude them from the median caseload calculations.</strong></div>';
         
         const headers = [
             { title: 'Advisor', align: 'left' },
-            { title: 'Advising Office', align: 'left' },
-            { title: 'Exclusive Students', align: 'right' },
-            { title: 'Shared Students', align: 'right' },
-            { title: 'Total Assignments', align: 'right' }
+            { title: 'Advising office', align: 'left' },
+            { title: 'Exclusive students', align: 'right' },
+            { title: 'Shared students', align: 'right' },
+            { title: 'Total assignments', align: 'right' }
         ];
         const rows = [];
         let grandExclusive = 0;
@@ -3027,7 +3048,7 @@ function generateAdvisingDashboard(analytics, totalRecords) {
         });
         const entries = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
         const total = entries.reduce((n, [, c]) => n + c, 0);
-        html += '<h4 style="color:var(--ink); margin: 24px 0 10px;">Students by Major</h4>';
+        html += '<h4 style="color:var(--ink); margin: 24px 0 10px;">Students by major</h4>';
         html += `<div style="font-size:12px; color:var(--muted); margin-bottom:10px;">${entries.length} majors (with subplan, as listed in Category). One row per student.</div>`;
         const mh = [
             { title: 'Major with subplan', align: 'left' },
@@ -3054,7 +3075,7 @@ return html;
         
 function generateFacultyDashboard(analytics) {
     if (!analytics) return '<p>No faculty data available.</p>';
-    let html = '<h4 style="color:var(--ink);margin-bottom:15px;">Faculty Mentor Dashboard</h4>';
+    let html = '<h4 style="color:var(--ink);margin-bottom:15px;">Faculty mentor dashboard</h4>';
 
     // Calculate relationships & multiples
     const totalRelationships = Object.values(analytics.departmentStats).reduce((sum, d) => sum + d.students, 0);
@@ -3065,31 +3086,31 @@ function generateFacultyDashboard(analytics) {
     html += `
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
       <div style="flex:1 1 220px;background:var(--paper); border:1px solid var(--line-strong); padding:14px 16px;">
-        <div style="font-size:12.5px; color:var(--muted);">Total Mentors</div>
+        <div style="font-size:12.5px; color:var(--muted);">Total mentors</div>
         <div style="font-size:28px; font-weight:600; line-height:1.15; color:var(--ink); font-variant-numeric:tabular-nums;">${analytics.totalStaff}</div>
       </div>
       <div style="flex:1 1 220px;background:var(--paper); border:1px solid var(--line-strong); padding:14px 16px;">
-        <div style="font-size:12.5px; color:var(--muted);">Students with Mentors</div>
+        <div style="font-size:12.5px; color:var(--muted);">Students with mentors</div>
         <div style="font-size:28px; font-weight:600; line-height:1.15; color:var(--ink); font-variant-numeric:tabular-nums;">${analytics.totalStudents}</div>
       </div>
       <div style="flex:1 1 220px;background:var(--paper); border:1px solid var(--line-strong); padding:14px 16px;">
-        <div style="font-size:12.5px; color:var(--muted);">Total Relationships</div>
+        <div style="font-size:12.5px; color:var(--muted);">Total relationships</div>
         <div style="font-size:28px; font-weight:600; line-height:1.15; color:var(--ink); font-variant-numeric:tabular-nums;">${totalRelationships}</div>
-        <div style="font-size:12.5px; color:var(--muted);">Multiple-Mentor Links: ${multipleMentorCount}</div>
+        <div style="font-size:12.5px; color:var(--muted);">Multiple-mentor links: ${multipleMentorCount}</div>
       </div>
       <div style="flex:1 1 220px;background:var(--paper); border:1px solid var(--line-strong); padding:14px 16px;">
-        <div style="font-size:12.5px; color:var(--muted);">Avg Students per Mentor</div>
+        <div style="font-size:12.5px; color:var(--muted);">Avg students per mentor</div>
         <div style="font-size:28px; font-weight:600; line-height:1.15; color:var(--ink); font-variant-numeric:tabular-nums;">${avg}</div>
       </div>
     </div>`;
 
     // Department breakdown table (alpha by dept)
-    html += '<h5 style="color:var(--ink);margin-bottom:15px;">Faculty Department Breakdown</h5>';
+    html += '<h5 style="color:var(--ink);margin-bottom:15px;">Faculty department breakdown</h5>';
     const headers = [
-        { title: 'Faculty Department', align: 'left' },
+        { title: 'Faculty department', align: 'left' },
         { title: 'Mentors', align: 'right' },
         { title: 'Students', align: 'right' },
-        { title: 'Avg per Mentor', align: 'right' }
+        { title: 'Avg per mentor', align: 'right' }
     ];
     const sortedDepartments = Object.entries(analytics.departmentStats).sort(([a],[b]) => a.localeCompare(b));
     let totalMentors = 0, totalStudents = 0;
@@ -3122,7 +3143,7 @@ function generateFacultyDashboard(analytics) {
     // Subdepartment breakouts within each department
     if (analytics.departmentSubStats && Object.keys(analytics.departmentSubStats).length > 0) {
         html += '<div style="margin-top:16px;"></div>';
-        html += '<h6 style="margin:8px 0;color:var(--muted);">▸ Subdepartment Breakouts (within each Faculty Department)</h6>';
+        html += '<h6 style="margin:8px 0;color:var(--muted);">▸ Subdepartment breakouts (within each faculty department)</h6>';
         const depts = Object.keys(analytics.departmentSubStats).sort((a,b)=>a.localeCompare(b));
         depts.forEach(dept => {
             const subMap = analytics.departmentSubStats[dept];
@@ -3147,7 +3168,7 @@ function generateFacultyDashboard(analytics) {
                     { title: 'Faculty Academic Department_sub', align: 'left' },
                     { title: 'Mentors', align: 'right' },
                     { title: 'Students', align: 'right' },
-                    { title: 'Avg per Mentor', align: 'right' }
+                    { title: 'Avg per mentor', align: 'right' }
                 ],
                 rowsSub,
                 {
@@ -3168,14 +3189,14 @@ function generateFacultyDashboard(analytics) {
 // Data Quality
     if (analytics.dataQuality) {
         html += '<div style="margin-top:30px;border-top:2px solid var(--line);padding-top:20px;">';
-        html += '<h5 style="margin-top:0;color: var(--ink);">Faculty Data Quality Report</h5>';
+        html += '<h5 style="margin-top:0;color: var(--ink);">Faculty data quality report</h5>';
         const { dataQuality } = analytics;
         const hasIssues = dataQuality.facultyInCaseloadNotInFile.length > 0 || dataQuality.facultyInFileNotInCaseload.length > 0;
         if (hasIssues) {
             html += '<div style="margin-bottom:20px;padding:15px;background-color:var(--warn-soft);border:1px solid var(--warn);">';
-            html += '<p style="margin:0 0 10px 0;font-weight: 600;color:var(--warn);">Faculty Data Mismatches Found:</p>';
+            html += '<p style="margin:0 0 10px 0;font-weight: 600;color:var(--warn);">Faculty data mismatches found:</p>';
             if (dataQuality.facultyInCaseloadNotInFile.length > 0) {
-                html += `<p style="margin:5px 0;color:var(--danger);"><strong>Faculty in Caseload but NOT in Faculty File (${dataQuality.facultyInCaseloadNotInFile.length}):</strong></p>`;
+                html += `<p style="margin:5px 0;color:var(--danger);"><strong>Faculty in caseload but NOT in faculty file (${dataQuality.facultyInCaseloadNotInFile.length}):</strong></p>`;
                 const groupedByDept = {};
                 dataQuality.facultyInCaseloadNotInFile.forEach(faculty => {
                     const dept = dataQuality.facultyDepartmentMap[faculty] || 'Unknown Department';
@@ -3191,7 +3212,7 @@ function generateFacultyDashboard(analytics) {
                 });
             }
             if (dataQuality.facultyInFileNotInCaseload.length > 0) {
-                html += `<p style="margin:15px 0 5px 0;color:var(--key);"><strong>Faculty in List File but NOT in Caseload (${dataQuality.facultyInFileNotInCaseload.length}):</strong></p>`;
+                html += `<p style="margin:15px 0 5px 0;color:var(--key);"><strong>Faculty in list file but NOT in caseload (${dataQuality.facultyInFileNotInCaseload.length}):</strong></p>`;
                 const groupedByDept = {};
                 dataQuality.facultyInFileNotInCaseload.forEach(faculty => {
                     const dept = dataQuality.fileFacultyDepartmentMap[faculty] || 'Unknown Department';
@@ -3221,16 +3242,16 @@ function generateFacultyDashboard(analytics) {
     if (analytics.departmentMismatchAnalysis) {
         const { departmentMismatchAnalysis } = analytics;
         html += '<div style="margin-top:30px;border-top:2px solid var(--line);padding-top:20px;">';
-        html += '<h5 style="margin-top:0;color: var(--ink);">Faculty-Student Department Mismatch Analysis</h5>';
+        html += '<h5 style="margin-top:0;color: var(--ink);">Faculty-student department mismatch analysis</h5>';
         if (departmentMismatchAnalysis.totalMismatches > 0) {
             html += '<div style="margin-bottom:20px;padding:15px;background-color:var(--warn-soft);border:1px solid var(--warn);">';
-            html += `<p style="margin:0 0 10px 0;font-weight: 600;color:var(--warn);">Found ${departmentMismatchAnalysis.totalMismatches} Faculty-Student Department Mismatches:</p>`;
+            html += `<p style="margin:0 0 10px 0;font-weight: 600;color:var(--warn);">Found ${departmentMismatchAnalysis.totalMismatches} faculty-student department mismatches:</p>`;
             html += '<p style="margin:0;color:var(--warn);font-size:14px;">Cases where mentors are assigned outside their department specialization.</p>';
             html += '</div>';
             const mismatchHeaders = [
                 { title: 'Faculty Academic Department_sub', align: 'left' },
                 { title: 'Student Academic Department_sub', align: 'left' },
-                { title: 'Mismatch Count', align: 'right' }
+                { title: 'Mismatch count', align: 'right' }
             ];
             const rows = [];
             let totalMismatchCount = 0;
@@ -3264,7 +3285,7 @@ function generateFacultyDashboard(analytics) {
             html += '</div>';
         } else {
             html += '<div style="margin-bottom:20px;padding:15px;background-color:var(--ok-soft);border:1px solid var(--ok);">';
-            html += '<p style="margin:0;font-weight: 600;color:var(--ok);">No Faculty-Student Department Mismatches Found!</p>';
+            html += '<p style="margin:0;font-weight: 600;color:var(--ok);">No faculty-student department mismatches found!</p>';
             html += '<p style="margin:5px 0 0 0;font-size:12px;color:var(--ok);"><em>All mentors align with student departments.</em></p>';
             html += '</div>';
         }
@@ -3279,7 +3300,7 @@ function generateFacultyDashboard(analytics) {
         const totalMultiple = sameDeptCount + diffDeptCount;
         
         html += '<div style="margin-top:30px;border-top:2px solid var(--line);padding-top:20px;">';
-        html += '<h5 style="margin-top:0;color: var(--ink);">Students with Multiple Faculty Mentors</h5>';
+        html += '<h5 style="margin-top:0;color: var(--ink);">Students with multiple faculty mentors</h5>';
         
         if (totalMultiple > 0) {
             html += '<div style="margin-bottom:20px;padding:15px;background-color:var(--warn-soft);border:1px solid var(--warn);">';
@@ -3287,8 +3308,8 @@ function generateFacultyDashboard(analytics) {
             html += '</div>';
             
             const multiHeaders = [
-                { title: 'Assignment Type', align: 'left' },
-                { title: 'Student Count', align: 'right' },
+                { title: 'Assignment type', align: 'left' },
+                { title: 'Student count', align: 'right' },
                 { title: 'Percentage', align: 'right' }
             ];
             const multiRows = [];
@@ -3298,7 +3319,7 @@ function generateFacultyDashboard(analytics) {
                 const samePct = ((sameDeptCount / totalMultiple) * 100).toFixed(1);
                 multiRows.push({
                     cells: [
-                        { content: 'Multiple Mentors — Same Department', style: 'font-weight:600;' },
+                        { content: 'Multiple mentors — same department', style: 'font-weight:600;' },
                         { content: sameDeptCount, style: 'text-align:right;' },
                         { content: `${samePct}%`, style: 'text-align:right;' }
                     ]
@@ -3326,7 +3347,7 @@ function generateFacultyDashboard(analytics) {
                 const diffPct = ((diffDeptCount / totalMultiple) * 100).toFixed(1);
                 multiRows.push({
                     cells: [
-                        { content: 'Multiple Mentors — Different Departments', style: 'font-weight:600;' },
+                        { content: 'Multiple mentors — different departments', style: 'font-weight:600;' },
                         { content: diffDeptCount, style: 'text-align:right;' },
                         { content: `${diffPct}%`, style: 'text-align:right;' }
                     ]
@@ -3337,7 +3358,7 @@ function generateFacultyDashboard(analytics) {
                 grandTotal: {
                     color: 'var(--warn)',
                     cells: [
-                        { content: 'TOTAL — Multiple Mentors' },
+                        { content: 'TOTAL — multiple mentors' },
                         { content: totalMultiple, align: 'right' },
                         { content: '100.0%', align: 'right' }
                     ]
@@ -3362,25 +3383,25 @@ function generateFacultyDashboard(analytics) {
         
 function generatePeerDashboard(analytics, totalRecords) {
     if (!analytics) return '<p>No peer advisor data available.</p>';
-    let html = '<h4 style="color: var(--ink);margin-bottom:15px;">Peer Advisor Dashboard</h4>';
+    let html = '<h4 style="color: var(--ink);margin-bottom:15px;">Peer advisor dashboard</h4>';
 
     // Summary cards
     html += `
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
       <div style="flex:1 1 220px;background:var(--paper); border:1px solid var(--line-strong); padding:14px 16px;">
-        <div style="font-size:12.5px; color:var(--muted);">Total Students</div>
+        <div style="font-size:12.5px; color:var(--muted);">Total students</div>
         <div style="font-size:28px; font-weight:600; line-height:1.15; color:var(--ink); font-variant-numeric:tabular-nums;">${totalRecords}</div>
       </div>
       <div style="flex:1 1 220px;background:var(--paper); border:1px solid var(--line-strong); padding:14px 16px;">
-        <div style="font-size:12.5px; color:var(--muted);">With Peer Advisors</div>
+        <div style="font-size:12.5px; color:var(--muted);">With peer advisors</div>
         <div style="font-size:28px; font-weight:600; line-height:1.15; color:var(--ink); font-variant-numeric:tabular-nums;">${analytics.totalStudentsWithPeers}</div>
       </div>
       <div style="flex:1 1 220px;background:var(--paper); border:1px solid var(--line-strong); padding:14px 16px;">
-        <div style="font-size:12.5px; color:var(--muted);">Assignment Rate</div>
+        <div style="font-size:12.5px; color:var(--muted);">Assignment rate</div>
         <div style="font-size:28px; font-weight:600; line-height:1.15; color:var(--ink); font-variant-numeric:tabular-nums;">${analytics.peerAssignmentPercentage}%</div>
       </div>
       <div style="flex:1 1 220px;background:var(--paper); border:1px solid var(--line-strong); padding:14px 16px;">
-        <div style="font-size:12.5px; color:var(--muted);">Unique Peers</div>
+        <div style="font-size:12.5px; color:var(--muted);">Unique peers</div>
         <div style="font-size:28px; font-weight:600; line-height:1.15; color:var(--ink); font-variant-numeric:tabular-nums;">${analytics.totalUniquePeers}</div>
       </div>
     </div>`;
@@ -3393,11 +3414,11 @@ function generatePeerDashboard(analytics, totalRecords) {
     );
 
     if (Object.keys(filteredDeptStats).length > 0) {
-        html += '<h5 style="color: var(--ink);">Students by Academic Department</h5>';
+        html += '<h5 style="color: var(--ink);">Students by academic department</h5>';
         const headers = [
-            { title: 'Student Department', align: 'left' },
-            { title: 'Total Students', align: 'right' },
-            { title: 'With Peer Advisors', align: 'right' },
+            { title: 'Student department', align: 'left' },
+            { title: 'Total students', align: 'right' },
+            { title: 'With peer advisors', align: 'right' },
             { title: 'Assignment %', align: 'right' }
         ];
         let grandTotalStudents = 0, grandTotalWithPeers = 0;
@@ -3436,11 +3457,11 @@ function generatePeerDashboard(analytics, totalRecords) {
     );
 
     if (Object.keys(filteredPeerStats).length > 0) {
-        html += '<h5 style="color: var(--ink);">Peer Advisor Assignments</h5>';
+        html += '<h5 style="color: var(--ink);">Peer advisor assignments</h5>';
         const headers = [
-            { title: 'Peer Department', align: 'left' },
-            { title: 'Peer Advisor Name', align: 'left' },
-            { title: 'Students Assigned', align: 'right' }
+            { title: 'Peer department', align: 'left' },
+            { title: 'Peer advisor name', align: 'left' },
+            { title: 'Students assigned', align: 'right' }
         ];
         const rows = [];
         let grandTotalAssignments = 0;
@@ -3470,24 +3491,24 @@ function generatePeerDashboard(analytics, totalRecords) {
 
     // Data quality block remains as-is from previous function (already below in original)
     if (analytics.dataQuality) {
-        html += '<h5 style="color: var(--ink);margin-top:15px;">Data Quality Report</h5>';
+        html += '<h5 style="color: var(--ink);margin-top:15px;">Data quality report</h5>';
         const { dataQuality } = analytics;
         const hasIssues = dataQuality.peersInCaseloadNotInFile.length > 0 || dataQuality.peersInFileNotInCaseload.length > 0;
         if (hasIssues) {
             html += '<div style="margin-bottom:20px;padding:15px;background-color:var(--warn-soft);border:1px solid var(--warn);">';
-            html += '<p style="margin:0 0 10px 0;font-weight: 600;color:var(--warn);">Data Mismatches Found:</p>';
+            html += '<p style="margin:0 0 10px 0;font-weight: 600;color:var(--warn);">Data mismatches found:</p>';
             if (dataQuality.peersInCaseloadNotInFile.length > 0) {
-                html += `<p style="margin:5px 0;color:var(--danger);"><strong>Peers in Caseload but NOT in Peer File (${dataQuality.peersInCaseloadNotInFile.length}):</strong></p>`;
+                html += `<p style="margin:5px 0;color:var(--danger);"><strong>Peers in caseload but NOT in peer file (${dataQuality.peersInCaseloadNotInFile.length}):</strong></p>`;
                 html += '<ul style="margin:5px 0 15px 20px;color:var(--danger);">';
                 dataQuality.peersInCaseloadNotInFile.forEach(p => html += `<li>${p}</li>`);
                 html += '</ul>';
             }
             if (dataQuality.peersInFileNotInCaseload.length > 0) {
-                html += `<p style="margin:5px 0 8px 0;color:var(--key);"><strong>Peers in Peer File but NOT in Caseload (${dataQuality.peersInFileNotInCaseload.length}):</strong></p>`;
+                html += `<p style="margin:5px 0 8px 0;color:var(--key);"><strong>Peers in peer file but NOT in caseload (${dataQuality.peersInFileNotInCaseload.length}):</strong></p>`;
                 html += '<table style="width:100%; border-collapse:collapse; margin-bottom:15px; font-size:13px;">';
                 html += '<thead><tr style="background-color:var(--key-soft);">';
                 html += '<th style="text-align:left; padding:7px 10px; border:1px solid var(--key); color:var(--key);">Name</th>';
-                html += '<th style="text-align:left; padding:7px 10px; border:1px solid var(--key); color:var(--key);">Peer Academic Department</th>';
+                html += '<th style="text-align:left; padding:7px 10px; border:1px solid var(--key); color:var(--key);">Peer academic department</th>';
                 html += '<th style="text-align:left; padding:7px 10px; border:1px solid var(--key); color:var(--key);">Note</th>';
                 html += '</tr></thead><tbody>';
                 dataQuality.peersInFileNotInCaseload.forEach((peer, i) => {
@@ -3519,22 +3540,22 @@ function generatePeerDashboard(analytics, totalRecords) {
             
             const { degreeStudents, nonDegreeStudents, totalDegree, totalNonDegree, totalStudents } = analytics;
             
-            let html = '<h4 style="color: var(--ink); margin-bottom: 15px;">Admit Type Dashboard</h4>';
+            let html = '<h4 style="color: var(--ink); margin-bottom: 15px;">Admit type dashboard</h4>';
             
             // Summary cards
             html += `
             <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
               <div style="flex:1 1 220px; background:var(--paper); border:1px solid var(--line-strong); padding:14px 16px;">
-                <div style="font-size:12.5px; color:var(--muted);">Total Students</div>
+                <div style="font-size:12.5px; color:var(--muted);">Total students</div>
                 <div style="font-size:28px; font-weight:600; line-height:1.15; color:var(--ink); font-variant-numeric:tabular-nums;">${totalStudents}</div>
               </div>
               <div style="flex:1 1 220px; background:var(--paper); border:1px solid var(--line-strong); padding:14px 16px;">
-                <div style="font-size:12.5px; color:var(--muted);">Degree Students</div>
+                <div style="font-size:12.5px; color:var(--muted);">Degree students</div>
                 <div style="font-size:28px; font-weight:600; line-height:1.15; color:var(--ink); font-variant-numeric:tabular-nums;">${totalDegree}</div>
                 <div style="font-size:12.5px; color:var(--muted);">${((totalDegree/totalStudents)*100).toFixed(1)}%</div>
               </div>
               <div style="flex:1 1 220px; background:var(--paper); border:1px solid var(--line-strong); padding:14px 16px;">
-                <div style="font-size:12.5px; color:var(--muted);">Non-degree Students</div>
+                <div style="font-size:12.5px; color:var(--muted);">Non-degree students</div>
                 <div style="font-size:28px; font-weight:600; line-height:1.15; color:var(--ink); font-variant-numeric:tabular-nums;">${totalNonDegree}</div>
                 <div style="font-size:12.5px; color:var(--muted);">${((totalNonDegree/totalStudents)*100).toFixed(1)}%</div>
               </div>
@@ -3604,7 +3625,7 @@ function generatePeerDashboard(analytics, totalRecords) {
             const pct = n => totalRecords ? (n / totalRecords * 100).toFixed(1) + '%' : '';
             const selectedCount = optional.filter(t => t.selected).length;
 
-            let html = '<h4 style="margin-bottom: 15px;">Assigned Staff</h4>';
+            let html = '<h4 style="margin-bottom: 15px;">Assigned staff</h4>';
             html += '<div style="margin-bottom: 20px; padding: 14px 16px; background-color: var(--wash); border: 1px solid var(--line);\">';
             html += `<strong>Relationship types found:</strong> ${all.length} (${advisors.length} advisor, ${optional.length} other) &nbsp;&middot;&nbsp; <strong>Selected for export:</strong> <span id="staffSelectedCount">${selectedCount}</span><br>`;
             html += '<span style="color: var(--muted);">Tick the relationship types to include as columns in the CSV. Each ticked type becomes a column headed with the relationship name and holding the staff member\'s name (two or more joined with "; ").</span>';
@@ -3654,22 +3675,22 @@ function generatePeerDashboard(analytics, totalRecords) {
             
             const { totalCategories, totalStudents, featuredCategories, otherCategories } = analytics;
             
-            let html = '<h4 style="margin-bottom: 15px;">Category Manager</h4>';
+            let html = '<h4 style="margin-bottom: 15px;">Category manager</h4>';
 
             
             // Summary statistics
             html += '<div style="margin-bottom: 20px; padding: 14px 16px; background-color: var(--wash); border: 1px solid var(--line);\">';
-            html += `<strong>Total Categories Found:</strong> ${totalCategories} (${featuredCategories.length} featured + ${otherCategories.length} other)<br>`;
-            html += `<strong>Total Students:</strong> ${totalStudents}<br>`;
+            html += `<strong>Total categories found:</strong> ${totalCategories} (${featuredCategories.length} featured + ${otherCategories.length} other)<br>`;
+            html += `<strong>Total students:</strong> ${totalStudents}<br>`;
             html += '<span style="color: var(--muted);">Select which categories to include as columns in your CSV export. Major categories are excluded since they\'re extracted separately.</span>';
             html += '</div>';
             
             // Control buttons
             html += '<div style="margin-bottom: 20px;">';
-            html += '<button onclick="selectAllCategories()" style="margin-right:10px;">Select All</button>';
-            html += '<button class="neutral" onclick="deselectAllCategories()" style="margin-right:10px;">Deselect All</button>';
-            html += '<button class="secondary" onclick="selectOnlyFeatured()" style="margin-right:10px;">Select Only Featured</button>';
-            html += '<button class="secondary" onclick="selectOnlyCommon()">Select Only Common (>5%)</button>';
+            html += '<button onclick="selectAllCategories()" style="margin-right:10px;">Select all</button>';
+            html += '<button class="neutral" onclick="deselectAllCategories()" style="margin-right:10px;">Deselect all</button>';
+            html += '<button class="secondary" onclick="selectOnlyFeatured()" style="margin-right:10px;">Select only featured</button>';
+            html += '<button class="secondary" onclick="selectOnlyCommon()">Select only common (>5%)</button>';
             html += '</div>';
 
             // Search / filter bar. Filters every category table (featured + grouped)
@@ -3686,7 +3707,7 @@ function generatePeerDashboard(analytics, totalRecords) {
                 // Featured Categories Section
                 if (featuredCategories.length > 0) {
                     html += '<div style="margin-bottom: 30px;">';
-                    html += '<h5 style="color: var(--ink); margin-bottom: 15px; padding: 10px 0 8px; border-bottom: 1px solid var(--line-strong);">Featured Categories</h5>';
+                    html += '<h5 style="color: var(--ink); margin-bottom: 15px; padding: 10px 0 8px; border-bottom: 1px solid var(--line-strong);">Featured categories</h5>';
                     html += generateCategoryTable(featuredCategories, totalStudents, 'featured');
                     html += '</div>';
                 }
@@ -3694,7 +3715,7 @@ function generatePeerDashboard(analytics, totalRecords) {
                 // Other Categories Section
                 if (otherCategories.length > 0) {
                     html += '<div>';
-                    html += '<h5 style="color: var(--ink); margin-bottom: 8px; padding: 0 0 8px; border-bottom: 1px solid var(--line-strong);">Other Categories</h5>';
+                    html += '<h5 style="color: var(--ink); margin-bottom: 8px; padding: 0 0 8px; border-bottom: 1px solid var(--line-strong);">Other categories</h5>';
                     html += '<p style="margin: 0 0 12px 2px; font-size: 12px; color: var(--muted);">Grouped by type, alphabetical within each group. Click a group to expand.</p>';
                     html += generateGroupedCategorySections(otherCategories, totalStudents);
                     html += '</div>';
@@ -3709,10 +3730,10 @@ function generatePeerDashboard(analytics, totalRecords) {
                 
                 // Current selection summary
                 html += '<div style="margin-top: 20px; padding: 14px 16px; background-color: var(--wash); border: 1px solid var(--line);\">';
-                html += '<h5 style="margin-top: 0; color: var(--ink);">Current Selection Summary</h5>';
+                html += '<h5 style="margin-top: 0; color: var(--ink);">Current selection summary</h5>';
                 html += '<div id="selectionSummary">';
                 const totalSelected = featuredCategories.filter(([,stats]) => stats.selected).length + otherCategories.filter(([,stats]) => stats.selected).length;
-                html += `<strong>Selected Categories:</strong> <span id="selectedCount">${totalSelected}</span> of ${totalCategories}<br>`;
+                html += `<strong>Selected categories:</strong> <span id="selectedCount">${totalSelected}</span> of ${totalCategories}<br>`;
                 html += '<strong>These categories will be included as Yes/No columns in your CSV export.</strong>';
                 html += '</div>';
                 html += '</div>';
@@ -3730,13 +3751,13 @@ function generatePeerDashboard(analytics, totalRecords) {
         // "Transfer:"). Anything unmatched falls into the final "Other" bucket.
         // v1.5: trimmed to the buckets other advising staff use; everything else is "Other".
         const CATEGORY_GROUPS = [
-            { key: 'cohort',    label: 'New Student Cohorts',               icon: '', test: c => c.startsWith('New Student:') },
-            { key: 'transout',  label: 'Transfer Out',                      icon: '', test: c => c.startsWith('Transfer Out:') },
-            { key: 'transin',   label: 'Transfer In',                       icon: '', test: c => c.startsWith('Transfer:') },
-            { key: 'finaid',    label: 'Financial Aid',                     icon: '', test: c => c.startsWith('FA ') },
-            { key: 'si',        label: 'Service Indicators',                icon: '', test: c => c.startsWith('SI:') },
-            { key: 'sg',        label: 'Student Groups',                    icon: '', test: c => c.startsWith('SG:') },
-            { key: 'enroll',    label: 'Enrollment & Sessions',             icon: '', test: c => c.startsWith('Enrolled in') || c.startsWith('Enrolled:') || c.startsWith('Only Enrolled') },
+            { key: 'cohort',    label: 'New student cohorts',               icon: '', test: c => c.startsWith('New Student:') },
+            { key: 'transout',  label: 'Transfer out',                      icon: '', test: c => c.startsWith('Transfer Out:') },
+            { key: 'transin',   label: 'Transfer in',                       icon: '', test: c => c.startsWith('Transfer:') },
+            { key: 'finaid',    label: 'Financial aid',                     icon: '', test: c => c.startsWith('FA ') },
+            { key: 'si',        label: 'Service indicators',                icon: '', test: c => c.startsWith('SI:') },
+            { key: 'sg',        label: 'Student groups',                    icon: '', test: c => c.startsWith('SG:') },
+            { key: 'enroll',    label: 'Enrollment & sessions',             icon: '', test: c => c.startsWith('Enrolled in') || c.startsWith('Enrolled:') || c.startsWith('Only Enrolled') },
             { key: 'unsorted',  label: 'Other',                             icon: '', test: () => true }
         ];
 
@@ -3858,8 +3879,8 @@ function generatePeerDashboard(analytics, totalRecords) {
             html += '<tr>';
             html += '<th style="border: 1px solid var(--line); padding: 10px; text-align: center; width: 60px;">Include</th>';
             html += '<th style="border: 1px solid var(--line); padding: 10px; text-align: left;">Category</th>';
-            html += '<th style="border: 1px solid var(--line); padding: 10px; text-align: right; width: 100px;">Student Count</th>';
-            html += '<th style="border: 1px solid var(--line); padding: 10px; text-align: right; width: 100px;">% of Students</th>';
+            html += '<th style="border: 1px solid var(--line); padding: 10px; text-align: right; width: 100px;">Student count</th>';
+            html += '<th style="border: 1px solid var(--line); padding: 10px; text-align: right; width: 100px;">% of students</th>';
             html += '</tr></thead><tbody>';
             
             categories.forEach(([category, stats], index) => {
