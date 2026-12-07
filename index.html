@@ -18,6 +18,10 @@
       subplan), export column names in "Exported as", every exported CSV
       header and value, and the all-caps TOTAL / GRAND TOTAL rows (same as
       Advising Metrics 9.0).
+    - Category Manager row tints now match the full Caseload Generator 4.4:
+      featured rows gray, common (>5%) rows light blue; legend reads "Gray
+      rows = featured categories" / "Blue rows = common categories". (3.1
+      had these the other way round.)
   v3.1  2026-12-07
     - DESIGN: moved from the LaGuardia standard design (warm paper, Fraunces,
       earthy red) to the LaGuardia Standard Design, Mono, matching the
@@ -3724,8 +3728,8 @@ function generatePeerDashboard(analytics, totalRecords) {
                 // Legend
                 html += '<div style="margin-top: 15px; padding: 10px; background-color: var(--wash); font-size: 12px;">';
                 html += '<strong>Legend:</strong> ';
-                html += '<span style="background-color: var(--key-soft); border: 1px solid var(--line); padding: 2px 6px; margin-left: 10px;">Blue rows</span> = Featured categories ';
-                html += '<span style="background-color: var(--wash); border: 1px solid var(--line); padding: 2px 6px; margin-left: 10px;">Shaded rows</span> = Common categories (>5% of students)';
+                html += '<span style="background-color: var(--wash); border: 1px solid var(--line); padding: 2px 6px; margin-left: 10px;">Gray rows</span> = featured categories ';
+                html += '<span style="background-color: var(--key-soft); border: 1px solid var(--line); padding: 2px 6px; margin-left: 10px;">Blue rows</span> = common categories (>5% of students)';
                 html += '</div>';
                 
                 // Current selection summary
@@ -3890,9 +3894,9 @@ function generatePeerDashboard(analytics, totalRecords) {
                 
                 let rowStyle = '';
                 if (isFeatured) {
-                    rowStyle = 'style="background-color: var(--key-soft);"';
-                } else if (isCommon) {
                     rowStyle = 'style="background-color: var(--wash);"';
+                } else if (isCommon) {
+                    rowStyle = 'style="background-color: var(--key-soft);"';
                 }
                 
                 const checkboxId = `category_${section}_${index}`;
